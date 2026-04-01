@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snake Sleeky</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Home Screen with Animation -->
+    <div id="startScreen" class="screen active">
+        <canvas id="homeCanvas" class="home-bg"></canvas>
+        <div class="menu">
+            <h1>SNAKE SLEEKY</h1>
+            <div class="high-score">High Score: <span id="menuHighScore">0</span></div>
+
+            <div class="levels">
+                <h2>Select Difficulty</h2>
+                <button class="level-btn" data-speed="160">Easy</button>
+                <button class="level-btn" data-speed="110">Medium</button>
+                <button class="level-btn active" data-speed="75">Hard</button>
+            </div>
+
+            <button id="customizeBtn" class="menu-btn">Customize Snake</button>
+            <button id="startBtn" class="start-button">START GAME</button>
+            <p class="hint">or press ENTER to start</p>
+        </div>
+    </div>
+
+    <!-- Customize Modal -->
+    <div id="customizeModal" class="modal">
+        <div class="modal-content">
+            <h2>Choose Snake Color</h2>
+            <div class="color-options">
+                <button class="color-btn active" data-color="#00d4ff">Cyan</button>
+                <button class="color-btn" data-color="#ff00ff">Magenta</button>
+                <button class="color-btn" data-color="#39ff14">Lime</button>
+                <button class="color-btn" data-color="#ffea00">Yellow</button>
+            </div>
+            <button id="closeCustomize" class="menu-btn">Done</button>
+        </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="gameScreen" class="screen">
+        <div class="game-header">
+            <button id="homeBtn" class="control-btn">🏠 Home</button>
+            <div class="scores">
+                <div>Score: <span id="score">0</span></div>
+                <div>High: <span id="highScore">0</span></div>
+            </div>
+            <button id="pauseBtn" class="control-btn">⏸ Pause</button>
+        </div>
+        <canvas id="gameCanvas" width="600" height="600"></canvas>
+        <button id="restartBtn" style="display:none;">Play Again</button>
+    </div>
+
+    <!-- Audio -->
+        <!-- Reliable Sound Effects -->
+    <audio id="eatSound" preload="auto">
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg"> <!-- temporary fallback, we'll improve -->
+    </audio>
+    
+    <audio id="clickSound" preload="auto">
+        <source src="https://assets.mixkit.co/sfx/preview/2964/2964.wav" type="audio/wav">
+    </audio>
+    
+    <audio id="gameOverSound" preload="auto">
+        <source src="https://assets.mixkit.co/sfx/preview/1315/1315.wav" type="audio/wav">
+    </audio>
+    
+    <!-- Background Music (retro game style) -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="https://assets.mixkit.co/music/preview/2514/2514.mp3" type="audio/mpeg">
+    </audio>
+    <script src="script.js"></script>
+</body>
+</html>
